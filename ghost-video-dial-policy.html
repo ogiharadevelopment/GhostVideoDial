@@ -108,7 +108,7 @@
     <h1 id="privacy">Privacy Policy</h1>
     <p class="meta">
       <strong>Ghost Video Dial</strong> (formerly On the Sofa for YouTube)<br />
-      Last updated: October 27, 2026
+      Last updated: December 3, 2026
     </p>
     <p class="note">
       Price, the one-year license, repurchase, and refunds are in
@@ -138,7 +138,11 @@
         The only network communication of the Extension itself is with Lemon Squeezy’s License API, to activate
         and check a Pro license. Buying Pro opens Lemon Squeezy’s checkout in a new tab.
       </li>
-      <li>We use no analytics, advertising, or tracking tools, and we do not sell or share personal information.</li>
+      <li>
+        The Extension itself uses no analytics, advertising, or tracking tools, and we do not sell or share
+        personal information. Right after you install it, the Extension opens a thank-you web page once; that
+        page may use X’s ad measurement tag once to count the install (section 4.4).
+      </li>
       <li>When you uninstall, Chrome may open an optional feedback form (Google Forms). Answering is voluntary.</li>
     </ul>
 
@@ -201,6 +205,10 @@
         installed, and your answer to the request for a rating — only to decide when to ask, once, for a rating on the
         Chrome Web Store. It is a count only (no sites, videos or times of viewing) and is never sent anywhere.
       </li>
+      <li>
+        The boost you chose on each site, with the <strong>site name</strong>, to put it on that site’s videos
+        next time (at most 200% is kept; at most 100 sites, older ones are removed automatically)
+      </li>
     </ul>
     <h3>3.3 Chrome session storage (cleared when the browser closes)</h3>
     <ul>
@@ -242,6 +250,37 @@
       <a href="https://www.google.com/forms/about/" rel="noopener noreferrer">Google Forms</a> in a new tab.
       Answers you choose to submit are stored in Google’s systems for the developer. No viewing data is included.
       You may close the tab without answering.
+    </p>
+
+    <h3 id="thanks">4.4 Thank-you page after installation (X ad measurement)</h3>
+    <p>
+      Right after you install the Extension (not on updates), it opens a thank-you page
+      (ogiharadevelopment.github.io/GhostVideoDial/thanks.html) in a new tab, once. Only the display language and
+      the fact that it was opened by the installation are passed to the page. The page is a website, not part of
+      the Extension, and nothing from the Extension (settings, sites, viewing) is sent to it.
+    </p>
+    <p>
+      To measure our ads on X (formerly Twitter), the page loads X’s website tag (from static.ads-twitter.com)
+      and records an “install” event, <strong>once per browser</strong>, and only when:
+    </p>
+    <ul>
+      <li>the page was opened by the installation (not when you open it again later);</li>
+      <li>your browser’s time zone is not in Europe (the EEA, the United Kingdom, Switzerland): there the tag is not loaded;</li>
+      <li>Global Privacy Control is not turned on in your browser.</li>
+    </ul>
+    <p>When the tag is loaded, X Corp. receives:</p>
+    <ul>
+      <li>the page address and the install event;</li>
+      <li>your IP address, and information about your browser and device;</li>
+      <li>X’s cookies and identifiers, which X can link to your X account or to an X ad you saw.</li>
+    </ul>
+    <p>
+      Purpose: to know how many installs our X ads lead to, and to improve and limit their delivery (for example,
+      not showing the ads to people who already installed the Extension). We receive only totals and reports
+      from X and cannot identify you from them. X handles this information under its own
+      <a href="https://x.com/en/privacy" rel="noopener noreferrer">Privacy Policy</a>; you can limit the use of
+      your data for ads in your X account’s privacy and safety settings. The page also stores a flag in your
+      browser for that website (localStorage “gvdInstallCounted”) so that it does not count you twice.
     </p>
 
     <h2>5. Permissions and why they are used</h2>
@@ -286,12 +325,16 @@
       Data in Chrome storage stays until you uninstall the Extension or clear its data in Chrome. Uninstalling
       removes it from that browser profile. Session storage is cleared when the browser closes. Deactivating your
       license in the popup removes the license key from the Extension. Lemon Squeezy keeps order and license records under its own policies.
+      X keeps the information its tag received under its own policies (section 4.4); the thank-you page’s flag stays
+      in your browser until you clear that website’s data.
     </p>
 
     <h2>10. Users outside Japan</h2>
     <p>
       Lemon Squeezy may process payment and license data in other countries under its own policies and the law
-      that applies (including tax law). The Extension itself sends no browsing or viewing data anywhere.
+      that applies (including tax law). X may process the information its tag receives (section 4.4) outside
+      your country; the tag is not loaded for browsers in a European time zone. The Extension itself sends no
+      browsing or viewing data anywhere.
     </p>
 
     <h2>11. Changes to this policy</h2>
@@ -407,7 +450,7 @@
       <h1>プライバシーポリシー</h1>
       <p class="meta">
         <strong>Ghost Video Dial</strong>（旧 On the Sofa for YouTube）<br />
-        最終更新日: 2026年10月27日
+        最終更新日: 2026年12月3日
       </p>
       <p class="note">
         価格・1年ライセンス・再購入・返金は <a href="#ja-terms">販売条件</a> にあります。この章は情報の取り扱いを説明します。
@@ -423,7 +466,7 @@
         <li>YouTube ではインストール直後から動きます。Netflix、プライムビデオ、その他のサイトでは、<strong>ポップアップでそのサイトを許可したときだけ</strong>動きます。許可はいつでも取り消せます。</li>
         <li>設定、ライセンス情報、使ったサイトの一覧は、Chrome 自身のストレージに保存されます（3章）。</li>
         <li>本拡張自体が行う通信は、Pro ライセンスの有効化と確認のための Lemon Squeezy の License API だけです。Pro を購入するときは、Lemon Squeezy のチェックアウトが新しいタブで開きます。</li>
-        <li>分析ツール、広告、トラッキングは使いません。個人情報を販売・共有しません。</li>
+        <li>本拡張自体は、分析ツール、広告、トラッキングを使いません。個人情報を販売・共有しません。インストールの直後に一度だけ、お礼のウェブページを開きます。このページでは、インストールの数を測るため、X の広告計測タグを一度だけ使うことがあります（4.4）。</li>
         <li>アンインストール時に、任意のアンケート（Google フォーム）が開くことがあります。回答は任意です。</li>
       </ul>
 
@@ -459,6 +502,7 @@
       <ul>
         <li>次の動画で使うための、YouTube での最後の再生速度と音量、Netflix での最後の再生速度</li>
         <li>ダイヤルを使った量（回した回数と、使った日数）、本拡張を入れた日、評価のお願いへの回答。Chrome ウェブストアでの評価を一度だけお願いする時期を決めるためだけに使います。回数だけの記録で（サイトや動画、視聴の時刻は含みません）、どこにも送信しません。</li>
+        <li>次にそのサイトの動画で使うための、サイトごとに選んだブーストの値（<strong>サイト名</strong>とともに。保存するのは最大200%まで。最大100サイトで、古いものは自動で削除します）</li>
       </ul>
       <h3>3.3 Chrome のセッションストレージ（ブラウザを閉じると消えます）</h3>
       <ul>
@@ -492,6 +536,29 @@
         <a href="https://www.google.com/forms/about/" rel="noopener noreferrer">Google フォーム</a>のアンケートを新しいタブで開きます。回答した内容は開発者のために Google のシステムに保存されます。視聴データは含まれません。回答せずにタブを閉じてもかまいません。
       </p>
 
+      <h3 id="ja-thanks">4.4 インストール後のお礼のページ（X の広告計測）</h3>
+      <p>
+        本拡張は、インストールの直後に一度だけ（更新のときは開きません）、お礼のページ（ogiharadevelopment.github.io/GhostVideoDial/thanks.html）を新しいタブで開きます。ページに渡すのは、表示する言語と、インストールによって開いたことだけです。このページは本拡張の一部ではなくウェブサイトで、本拡張の設定・サイト・視聴の情報は送りません。
+      </p>
+      <p>このページは、X（旧 Twitter）での広告の効果を測るため、X のウェブサイトタグ（static.ads-twitter.com）を読み込み、「インストール」のイベントを記録します。<strong>ブラウザごとに一度だけ</strong>で、次のときに限ります。</p>
+      <ul>
+        <li>インストールによってページが開いたとき（後で開き直したときは記録しません）</li>
+        <li>ブラウザのタイムゾーンが欧州（EEA、英国、スイス）でないとき（欧州ではタグを読み込みません）</li>
+        <li>ブラウザで Global Privacy Control が有効になっていないとき</li>
+      </ul>
+      <p>タグを読み込んだ場合、X Corp. に次の情報が送られます。</p>
+      <ul>
+        <li>ページのアドレスと、インストールのイベント</li>
+        <li>IP アドレス、ブラウザと端末の情報</li>
+        <li>X の Cookie や識別子（X は、これを利用者の X のアカウントや、見た X の広告と結び付けることがあります）</li>
+      </ul>
+      <p>
+        利用目的は、X の広告からどれだけインストールにつながったかを知り、広告の配信を改善・制限すること（すでにインストールした人に広告を出さない、など）です。当方が X から受け取るのは集計とレポートだけで、そこから利用者を特定することはできません。X はこの情報を同社の<a href="https://x.com/ja/privacy" rel="noopener noreferrer">プライバシーポリシー</a>に従って取り扱います。広告へのデータの利用は、X のアカウントの「プライバシーと安全」の設定で制限できます。また、二重に数えないため、このページはブラウザのそのサイト用の保存領域に印（localStorage「gvdInstallCounted」）を残します。
+      </p>
+      <p class="note">
+        電気通信事業法の外部送信規律に基づく公表事項：送信先は X Corp.、送信される情報は上の3項目、利用目的は上記のとおりです。送信はこのお礼のページでだけ行い、本拡張そのものは行いません。
+      </p>
+
       <h2>5. 権限の用途</h2>
       <ul>
         <li><strong>storage</strong> — 設定とライセンス情報の保存（3章）</li>
@@ -523,11 +590,11 @@
 
       <h2>9. 保存期間と削除</h2>
       <p>
-        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが削除されます。注文とライセンスの記録は、Lemon Squeezy が同社の方針に従って保存します。
+        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが削除されます。注文とライセンスの記録は、Lemon Squeezy が同社の方針に従って保存します。X のタグが受け取った情報は、X が同社の方針に従って保存します（4.4）。お礼のページの印は、そのサイトのデータを消去するまでブラウザに残ります。
       </p>
 
       <h2>10. 日本国外の利用者</h2>
-      <p>Lemon Squeezy は、同社の方針と適用される法令（税法を含む）に従い、決済とライセンスの情報を他の国で処理することがあります。本拡張自体は、閲覧や視聴のデータをどこにも送信しません。</p>
+      <p>Lemon Squeezy は、同社の方針と適用される法令（税法を含む）に従い、決済とライセンスの情報を他の国で処理することがあります。X は、タグが受け取った情報（4.4）を日本国外で処理することがあります。欧州のタイムゾーンのブラウザでは、タグを読み込みません。本拡張自体は、閲覧や視聴のデータをどこにも送信しません。</p>
 
       <h2>11. 本ポリシーの変更</h2>
       <p>本ポリシーは更新することがあります。更新のたびに上の「最終更新日」を改め、重要な変更は Chrome ウェブストアの掲載ページや更新のお知らせでもお知らせします。</p>

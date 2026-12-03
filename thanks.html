@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Ghost Video Dial — Thank you</title>
+    <!--
+      Opened once by the Extension right after it is installed (background.js openThanksPage:
+      ?lang=ja|en&src=install), never on updates. Japanese or English (other languages: English).
+
+      The install is counted for X ads here, once per browser, only when:
+        - the page was opened by the installation (src=install);
+        - the browser's time zone is not in Europe (EEA, UK, Switzerland: consent would be needed);
+        - Global Privacy Control is not on.
+      ?dry shows what the page would do and sends nothing (for checking).
+      The privacy policy (ghost-video-dial-policy.html, section 4.4) describes this.
+    -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --text: #1a1a1a;
+        --muted: #555;
+        --border: #ddd;
+        --bg: #fff;
+        --panel: #f4f4f4;
+        --accent: #2563eb;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --text: #eee;
+          --muted: #aaa;
+          --border: #333;
+          --bg: #111;
+          --panel: #1c1c1c;
+          --accent: #7aa7ff;
+        }
+      }
+      body {
+        font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+        line-height: 1.7;
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 2.5rem 1.25rem 3rem;
+        color: var(--text);
+        background: var(--bg);
+      }
+      a { color: var(--accent); }
+      header { display: flex; align-items: center; gap: 1rem; }
+      header img { width: 64px; height: 64px; border-radius: 14px; flex: none; }
+      h1 { font-size: 1.45rem; margin: 0; line-height: 1.4; }
+      .sub { color: var(--muted); margin: 0.2rem 0 0; }
+      h2 { font-size: 1.1rem; margin-top: 2rem; }
+      ol { padding-left: 1.4rem; }
+      li { margin-bottom: 0.6rem; }
+      .demo { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 1.2rem 0 0.4rem; }
+      .panel { background: var(--panel); border-radius: 10px; padding: 0.9rem 1.1rem; margin-top: 1.5rem; }
+      .note { font-size: 0.85rem; color: var(--muted); }
+      footer { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
+      [hidden] { display: none !important; }
+      #dry { font-family: Consolas, monospace; font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <main lang="ja" data-lang="ja">
+      <header>
+        <img src="img/icon128.png" alt="" />
+        <div>
+          <h1>Ghost Video Dial をインストールしていただき、ありがとうございます</h1>
+          <p class="sub">動画の端でホイールを回すだけで、シーク・速度・音量を操作できます。</p>
+        </div>
+      </header>
+
+      <img class="demo" src="img/ja-dial.gif" alt="動画の端でホイールを回して操作している様子" />
+
+      <h2>はじめ方</h2>
+      <ol>
+        <li>ブラウザの右上のパズルの形のアイコンから、Ghost Video Dial を<strong>ピン留め</strong>してください。設定はこのアイコンから開けます。</li>
+        <li>YouTube で動画を再生し、動画の下の端に現れる<strong>点線の枠（ゴーストエリア）</strong>へマウスを動かします（YouTube の横長の動画では左下）。</li>
+        <li>枠の上で<strong>ホイールを回す</strong>と、区画ごとにシーク・速度・音量が変わります。クリックやドラッグは、いつもどおりサイトに届きます。</li>
+        <li>枠の上で <strong>Ctrl キーを短く押す</strong>と、スロット群2（ブースト・字幕など）に切り替わります。</li>
+      </ol>
+      <div class="panel">
+        Netflix やプライムビデオでは、拡張機能のアイコンを開き、そのサイトのページで使用を許可すると使えます。
+      </div>
+
+      <footer>
+        <p>
+          このページは、広告の効果を測るため、X（旧 Twitter）の計測タグを一度だけ使うことがあります。拡張機能そのものは、視聴履歴などを送信しません。
+          詳しくは<a href="ghost-video-dial-policy.html#ja-thanks">プライバシーポリシー</a>をご覧ください。
+        </p>
+      </footer>
+    </main>
+
+    <main lang="en" data-lang="en" hidden>
+      <header>
+        <img src="img/icon128.png" alt="" />
+        <div>
+          <h1>Thank you for installing Ghost Video Dial</h1>
+          <p class="sub">Seek, change the speed and set the volume just by turning the wheel at the edge of the video.</p>
+        </div>
+      </header>
+
+      <img class="demo" src="img/en-dial.gif" alt="Turning the wheel at the edge of a video" />
+
+      <h2>Getting started</h2>
+      <ol>
+        <li><strong>Pin</strong> Ghost Video Dial from the puzzle-piece icon at the top right of the browser. Its settings open from that icon.</li>
+        <li>Play a video on YouTube and move the mouse onto the <strong>dashed area (the ghost area)</strong> at the bottom edge of the video (bottom left on YouTube’s landscape videos).</li>
+        <li><strong>Turn the wheel</strong> on it: each part seeks, changes the speed or sets the volume. Clicks and drags still reach the site as usual.</li>
+        <li><strong>Tap Ctrl</strong> on the area to switch to slot set 2 (Boost, Subtitles and more).</li>
+      </ol>
+      <div class="panel">
+        On Netflix and Prime Video, open the extension’s icon and allow it for that site.
+      </div>
+
+      <footer>
+        <p>
+          To measure its ads, this page may use X’s (formerly Twitter) measurement tag once. The extension itself
+          sends no viewing history or the like. See the <a href="ghost-video-dial-policy.html#thanks">privacy policy</a>.
+        </p>
+      </footer>
+    </main>
+
+    <p id="dry" hidden></p>
+
+    <script>
+      (function () {
+        var q = new URLSearchParams(location.search);
+        var asked = q.get("lang");
+        var lang = asked === "ja" || asked === "en" ? asked : /^ja\b/i.test(navigator.language || "") ? "ja" : "en";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("main[data-lang]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-lang") !== lang;
+        });
+
+        // Counting the install for X ads (see the comment at the top).
+        var tz = "";
+        try {
+          tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+        } catch (e) {}
+        var europe =
+          /^Europe\//.test(tz) ||
+          /^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(tz) ||
+          tz === "Africa/Ceuta" ||
+          /^Asia\/(Nicosia|Famagusta)$/.test(tz);
+        var counted = false;
+        try {
+          counted = localStorage.getItem("gvdInstallCounted") === "1";
+        } catch (e) {}
+        var decision =
+          q.get("src") !== "install" ? "not-from-install"
+          : europe ? "europe"
+          : navigator.globalPrivacyControl === true ? "gpc"
+          : counted ? "already-counted"
+          : "send";
+        document.documentElement.setAttribute("data-pixel", decision);
+
+        // Opened again (reload, bookmark): not an install.
+        if (q.has("src")) {
+          q.delete("src");
+          var rest = q.toString();
+          history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash);
+        }
+
+        if (q.has("dry")) {
+          var out = document.getElementById("dry");
+          out.hidden = false;
+          out.textContent = "dry run: " + decision + " (time zone: " + (tz || "unknown") + ")";
+          return;
+        }
+        if (decision !== "send") return;
+        try {
+          localStorage.setItem("gvdInstallCounted", "1");
+        } catch (e) {}
+
+        // X conversion tracking base code, then the install event.
+        !function (e, t, n, s, u, a) {
+          e.twq || ((s = e.twq = function () {
+            s.exe ? s.exe.apply(s, arguments) : s.queue.push(arguments);
+          }), (s.version = "1.1"), (s.queue = []), (u = t.createElement(n)), (u.async = !0),
+          (u.src = "https://static.ads-twitter.com/uwt.js"), (a = t.getElementsByTagName(n)[0]), a.parentNode.insertBefore(u, a));
+        }(window, document, "script");
+        twq("config", "req4f");
+        twq("event", "tw-req4f-rey4y", {});
+      })();
+    </script>
+  </body>
+</html>
