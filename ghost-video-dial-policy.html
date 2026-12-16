@@ -109,10 +109,10 @@
     <h1 id="privacy">Privacy Policy</h1>
     <p class="meta">
       <strong>Ghost Video Dial</strong> (formerly On the Sofa for YouTube)<br />
-      Last updated: December 3, 2026
+      Last updated: December 17, 2026
     </p>
     <p class="note">
-      Price, the one-year license, repurchase, and refunds are in
+      Price, the one-time license, and refunds are in
       <a href="#terms">Terms of Sale</a>. This Privacy Policy covers how information is handled.
     </p>
 
@@ -127,7 +127,8 @@
     <ul>
       <li>
         The Extension works inside your browser. It does <strong>not</strong> send your viewing history, the pages
-        you visit, or what you do on them to us or to anyone else. We do not run a server that receives such data.
+        you visit, or what you do on them to us or to anyone else. The only server we run is a license server,
+        and it receives only what section 4.1 lists.
       </li>
       <li>
         It runs on YouTube from installation. On Netflix, Prime Video, and every other site it runs
@@ -136,8 +137,9 @@
       </li>
       <li>Settings, license details, and a list of sites you used it on are kept in Chrome’s own storage (section 3).</li>
       <li>
-        The only network communication of the Extension itself is with Lemon Squeezy’s License API, to activate
-        and check a Pro license. Buying Pro opens Lemon Squeezy’s checkout in a new tab.
+        The only network communication of the Extension itself is with our license server (ghost-video-dial-license.ogiharadevelopment.workers.dev), when you
+        turn a Pro license on or off in a browser. The daily check of a stored license happens in your browser,
+        without the network. Buying Pro opens Stripe’s checkout in a new tab.
       </li>
       <li>
         The Extension itself uses no analytics, advertising, or tracking tools, and we do not sell or share
@@ -196,7 +198,10 @@
         sites where you moved the ghost area or saved settings. At most 50 recently used sites are kept, plus at
         most 50 sites whose settings you saved; older ones are removed automatically.
       </li>
-      <li>License key, license instance name and ID, the date of the last license check, the expiry date, and whether Pro is active (Pro only)</li>
+      <li>
+        License key, this browser’s license name (random, made by the Extension), the date of the last license
+        check, the end date (licenses bought before version 2.4.0 only), and whether Pro is active (Pro only)
+      </li>
     </ul>
     <h3>3.2 Chrome local storage (this browser only)</h3>
     <ul>
@@ -218,26 +223,47 @@
     <p>None of this data is sent to us.</p>
 
     <h2>4. Information sent to third parties</h2>
-    <h3>4.1 Lemon Squeezy (Pro checkout and licenses)</h3>
+    <h3>4.1 Stripe and our license server (Pro purchase and licenses)</h3>
     <p>
-      If you buy Pro, the Extension opens Lemon Squeezy’s hosted checkout in a new tab. The Extension never sees
-      or stores card numbers, bank details, or billing addresses. Lemon Squeezy, as Merchant of Record, processes
-      what the sale needs (typically name, email address, payment method, billing and tax details, and the order
-      record) under its <a href="https://www.lemonsqueezy.com/privacy" rel="noopener noreferrer">Privacy Policy</a>
-      and <a href="https://www.lemonsqueezy.com/buyer-terms" rel="noopener noreferrer">Buyer Terms</a>.
+      If you buy Pro, the Extension opens Stripe’s hosted checkout (buy.stripe.com) in a new tab. The sale uses
+      Stripe’s Managed Payments: the checkout and your receipt show the order as sold through
+      <strong>Link</strong>, a Stripe service, which takes the payment and handles tax, receipts, refunds, and
+      disputes. The Extension never sees or stores card numbers, bank details, or billing addresses. Stripe and
+      Link process what the sale needs (typically email address, payment method, billing and tax details, and
+      the order record) under Link’s <a href="https://link.com/terms" rel="noopener noreferrer">Terms of Service</a> and <a href="https://link.com/privacy" rel="noopener noreferrer">Privacy Policy</a>.
     </p>
     <p>
-      When you enter a license key, and about once a day while one is stored, the Extension sends to Lemon
-      Squeezy’s License API (api.lemonsqueezy.com):
+      After payment, Stripe sends your browser to our license server’s page (ghost-video-dial-license.ogiharadevelopment.workers.dev/thanks) with the ID of the
+      checkout. The server asks Stripe about that checkout, only to confirm that it was paid for Pro, and then
+      shows your license key. The license server keeps:
+    </p>
+    <ul>
+      <li>the license (a random license ID and the key) and the checkout ID, so that the page shows the same key again;</li>
+      <li>
+        a one-way hash (SHA-256) of the email address you paid with, not the address itself, so that a lost key can
+        be found when you ask for it with that address.
+      </li>
+    </ul>
+    <p>
+      When you turn a license on or off in a browser (“Apply” or “Deactivate license” in the popup), the Extension
+      sends the license server:
     </p>
     <ul>
       <li>the license key;</li>
-      <li>the license instance name and ID (to count activations).</li>
+      <li>this browser’s license name (random, made by the Extension), to count browsers (up to five per key).</li>
     </ul>
     <p>
-      Lemon Squeezy’s answer includes details of the order behind the key (such as the store and product, and
-      the buyer’s name and email address). The Extension uses only the store and product, to confirm that the key
-      is for this Extension, and the license status and expiry date. It does not store the rest.
+      The server keeps the list of license names for each key. Nothing about your browsing or viewing is sent.
+      Like any website, the server receives your IP address and basic browser information with each request; it
+      runs on Cloudflare, which processes them under its
+      <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer">Privacy Policy</a>, and we
+      do not keep them.
+    </p>
+    <p>
+      <strong>Licenses bought on Lemon Squeezy</strong> (before version 2.4.0): if one is stored or entered, the
+      Extension sends its key and this browser’s license name to the license server, which exchanges it for a new
+      key. To check an old key, the server asks Lemon Squeezy’s License API (api.lemonsqueezy.com) once while it
+      still answers, and keeps a one-way hash of the old key.
     </p>
     <h3>4.2 Sites you use the Extension on</h3>
     <p>
@@ -287,22 +313,25 @@
     <h2>5. Permissions and why they are used</h2>
     <ul>
       <li><strong>storage</strong> — keep settings and license details (section 3)</li>
-      <li><strong>alarms</strong> — check a Pro license about once a day</li>
+      <li><strong>alarms</strong> — check the stored Pro license about once a day (in the browser, without the network)</li>
       <li><strong>scripting</strong> — run the ghost area on Netflix, Prime Video, and sites you allow</li>
       <li><strong>activeTab</strong> — show the current tab’s site in the popup, so you can allow the Extension there</li>
       <li><strong>www.youtube.com</strong> — run the ghost area on YouTube</li>
-      <li><strong>api.lemonsqueezy.com</strong> — activate and check Pro licenses</li>
       <li>
         <strong>Optional: netflix.com, and websites (http / https)</strong> — requested only when you allow Netflix,
         Prime Video, or a particular site in the popup, and only for that site
       </li>
     </ul>
+    <p>The license server is reached without a site permission: it allows the Extension to call it.</p>
 
     <h2>6. Information we do not collect</h2>
     <ul>
       <li>Viewing, browsing, or search history, and the content of pages you visit</li>
-      <li>Payment card numbers or other payment credentials (these stay with Lemon Squeezy)</li>
-      <li>Personal information beyond what you give Lemon Squeezy at checkout</li>
+      <li>Payment card numbers or other payment credentials (these stay with Stripe and Link)</li>
+      <li>
+        Personal information beyond what you give at checkout (of that, the license server keeps only a one-way
+        hash of the email address)
+      </li>
       <li>Location</li>
       <li>What you type on websites</li>
     </ul>
@@ -325,15 +354,19 @@
     <p>
       Data in Chrome storage stays until you uninstall the Extension or clear its data in Chrome. Uninstalling
       removes it from that browser profile. Session storage is cleared when the browser closes. Deactivating your
-      license in the popup removes the license key from the Extension. Lemon Squeezy keeps order and license records under its own policies.
+      license in the popup removes the license key from the Extension and this browser’s name from the license
+      server. The license server keeps license records (section 4.1) as long as the license is sold and
+      supported, so that the key keeps working; to have yours deleted, contact support (the key then stops
+      working in new browsers). Stripe and Link keep order records under their own policies.
       X keeps the information its tag received under its own policies (section 4.4); the thank-you page’s flag stays
       in your browser until you clear that website’s data.
     </p>
 
     <h2>10. Users outside Japan</h2>
     <p>
-      Lemon Squeezy may process payment and license data in other countries under its own policies and the law
-      that applies (including tax law). X may process the information its tag receives (section 4.4) outside
+      Stripe and Link may process payment data in other countries under their own policies and the law that
+      applies (including tax law). The license server runs on Cloudflare’s network, which may handle requests
+      outside your country. X may process the information its tag receives (section 4.4) outside
       your country; the tag is not loaded for browsers in a European time zone. The Extension itself sends no
       browsing or viewing data anywhere.
     </p>
@@ -346,7 +379,8 @@
 
     <h2>12. Contact</h2>
     <p>
-      Use the support contact on the Extension’s Chrome Web Store listing, or reply to your Lemon Squeezy receipt.
+      Use the support contact on the Extension’s Chrome Web Store listing, or the email address on the
+      <a href="tokushoho.html">特定商取引法に基づく表記</a> page.
     </p>
 
     <hr />
@@ -355,20 +389,20 @@
     <h1 id="terms">Terms of Sale</h1>
     <p class="meta">
       <strong>Ghost Video Dial — Pro</strong><br />
-      Last updated: December 3, 2026
+      Last updated: December 17, 2026
     </p>
     <p>
-      These Terms of Sale describe the paid Pro license. They apply together with Lemon Squeezy’s
-      <a href="https://www.lemonsqueezy.com/buyer-terms" rel="noopener noreferrer">Buyer Terms</a>; for the
-      payment itself, the checkout page and Lemon Squeezy’s terms prevail. How information is handled is in the
+      These Terms of Sale describe the paid Pro license. They apply together with Link’s
+      <a href="https://link.com/terms" rel="noopener noreferrer">Terms of Service</a>; for the payment itself, the checkout page and Link’s terms prevail. How information is handled is in the
       <a href="#privacy">Privacy Policy</a>.
     </p>
 
     <h2>1. Who sells and who provides</h2>
     <p>
-      <strong>Lemon Squeezy</strong> sells the Pro license to you as Merchant of Record: it takes the payment and
-      handles tax, invoices, and refunds. The <strong>developer</strong> of the Extension provides the Extension
-      and its Pro features and supports them. Google does not sell Pro.
+      The payment goes through Stripe’s Managed Payments. The checkout and your receipt show the order as sold
+      through <strong>Link</strong>, a Stripe service, which takes the payment and handles tax, receipts, refunds,
+      and disputes. The <strong>developer</strong> of the Extension provides the Extension and its Pro features
+      and supports them. Google does not sell Pro.
     </p>
 
     <h2>2. What you buy</h2>
@@ -383,20 +417,20 @@
       free version.
     </p>
     <p>
-      The free version stays usable without payment. The price and currency are shown on Lemon Squeezy’s checkout
-      before you pay; tax may be added depending on where you live.
+      The free version stays usable without payment. The price is 900 yen including Japanese consumption tax.
+      The checkout shows the price and currency before you pay; outside Japan it may be shown in your currency,
+      with tax as the law where you live requires.
     </p>
 
-    <h2>3. One-year license (no automatic renewal)</h2>
+    <h2>3. One-time license</h2>
     <p>
-      Each purchase gives a Pro license for about <strong>one year</strong> from the purchase date (the exact end
-      date is the one Lemon Squeezy sets on the key). It is a <strong>one-time payment</strong>: it does not renew
-      automatically and nothing is charged again unless you complete a new checkout.
+      Pro is a <strong>one-time payment</strong>. The license does not expire, nothing renews, and nothing is
+      charged again.
     </p>
     <p>
-      After payment Lemon Squeezy emails a license key; enter it in the Extension’s popup. When the year ends the
-      key expires and the Extension goes back to the free version. To continue, buy a new one-year license and
-      enter the new key. That is a new purchase, not a renewal charge.
+      Right after payment, the page you are sent to shows your license key. <strong>It is not sent by
+      email</strong>, so please save it. Enter it in the Extension’s popup. If you lose it, contact support with the
+      email address you paid with.
     </p>
     <p>
       One key can be active in up to <strong>five browsers</strong> at a time (each Chrome profile counts as one,
@@ -409,26 +443,29 @@
       <li>There is no subscription to cancel and no future charge is scheduled.</li>
       <li>“Deactivate license” in the popup only removes Pro from that browser.</li>
       <li>Uninstalling removes local settings; it does not create a charge.</li>
-      <li>Unused time is not normally refunded if you stop using Pro early.</li>
     </ul>
 
     <h2>5. Refunds</h2>
     <p>
-      Pro is a digital license. Refund requests are decided case by case by the developer and Lemon Squeezy; once
-      a key has been issued and used, a refund is usually not available. Lemon Squeezy may refund at its discretion
-      under its Buyer Terms. Rights you have under the consumer law of your country are not affected.
+      Pro is a digital license. Refund requests are decided case by case by the developer; once a key has been
+      issued and used, a refund is usually not available. Stripe (Link) may also refund at its discretion under
+      its terms. Rights you have under the consumer law of your country are not affected. A refunded key can no
+      longer be turned on in new browsers.
     </p>
     <p>
-      To ask for a refund, use the support contact on the Chrome Web Store listing or reply to your Lemon Squeezy
-      receipt, with the order number and the email address used at checkout.
+      To ask for a refund, use the support contact on the Chrome Web Store listing, with the email address used at
+      checkout.
     </p>
 
     <h2>6. Licenses bought before</h2>
     <ul>
       <li>Licenses bought for <em>On the Sofa for YouTube</em> keep working in Ghost Video Dial.</li>
       <li>
-        One-time (lifetime) licenses sold before the one-year plan stay valid with no extra charge. They do not
-        expire after a year.
+        Licenses bought on Lemon Squeezy keep working until their end date: one-year licenses until their year ends,
+        and one-time (lifetime) licenses for good. From version 2.4.0 the Extension exchanges a stored key for a
+        new one by itself. Once exchanged, the old key can also be entered in other browsers. A key that was never
+        exchanged may no longer be accepted after Lemon Squeezy closes (March 31, 2027), so please open the
+        Extension once before then.
       </li>
     </ul>
 
@@ -442,9 +479,8 @@
 
     <h2>8. Contact</h2>
     <p>
-      Use the support contact on the Chrome Web Store listing, or your Lemon Squeezy receipt. Orders and keys are
-      also on Lemon Squeezy’s
-      <a href="https://app.lemonsqueezy.com/my-orders" rel="noopener noreferrer">My Orders</a> page.
+      Use the support contact on the Chrome Web Store listing, or the email address on the
+      <a href="tokushoho.html">特定商取引法に基づく表記</a> page. Your receipt comes from Link by email.
     </p>
 
     <hr />
@@ -454,10 +490,10 @@
       <h1>プライバシーポリシー</h1>
       <p class="meta">
         <strong>Ghost Video Dial</strong>（旧 On the Sofa for YouTube）<br />
-        最終更新日: 2026年12月3日
+        最終更新日: 2026年12月17日
       </p>
       <p class="note">
-        価格・1年ライセンス・再購入・返金は <a href="#ja-terms">販売条件</a> にあります。この章は情報の取り扱いを説明します。
+        価格・買い切りライセンス・返金は <a href="#ja-terms">販売条件</a> にあります。この章は情報の取り扱いを説明します。
       </p>
 
       <p>
@@ -466,10 +502,10 @@
 
       <h2>1. 概要</h2>
       <ul>
-        <li>本拡張はブラウザの中で動きます。視聴履歴、訪れたページ、そこでの操作を、当方や第三者に送信しません。そうした情報を受け取るサーバーも運用していません。</li>
+        <li>本拡張はブラウザの中で動きます。視聴履歴、訪れたページ、そこでの操作を、当方や第三者に送信しません。当方が運用するサーバーはライセンスサーバーだけで、受け取るのは 4.1 に記したものだけです。</li>
         <li>YouTube ではインストール直後から動きます。Netflix、プライムビデオ、その他のサイトでは、<strong>ポップアップでそのサイトを許可したときだけ</strong>動きます。許可はいつでも取り消せます。</li>
         <li>設定、ライセンス情報、使ったサイトの一覧は、Chrome 自身のストレージに保存されます（3章）。</li>
-        <li>本拡張自体が行う通信は、Pro ライセンスの有効化と確認のための Lemon Squeezy の License API だけです。Pro を購入するときは、Lemon Squeezy のチェックアウトが新しいタブで開きます。</li>
+        <li>本拡張自体が行う通信は、Pro ライセンスをブラウザで有効にするとき・解除するときの、当方のライセンスサーバー（ghost-video-dial-license.ogiharadevelopment.workers.dev）との通信だけです。保存したライセンスの毎日の確認は、通信せずにブラウザの中で行います。Pro を購入するときは、Stripe のチェックアウトが新しいタブで開きます。</li>
         <li>本拡張自体は、分析ツール、広告、トラッキングを使いません。個人情報を販売・共有しません。インストールの直後に一度だけ、お礼のウェブページを開きます。このページでは、インストールの数を測るため、X の広告計測タグを一度だけ使うことがあります（4.4）。</li>
         <li>アンインストール時に、任意のアンケート（Google フォーム）が開くことがあります。回答は任意です。</li>
       </ul>
@@ -500,7 +536,7 @@
         <li>ユーザー設定（ホイールの向き、本拡張を使うページの種類、紹介を表示したか）</li>
         <li>スロットの設定（共通、および利用者が選んだサイトごと）</li>
         <li>サイトごとのゴーストエリアの位置：ゴーストエリアを動かした、または設定を保存したサイトの<strong>サイト名</strong>（例：「example.com」）。最近使ったサイトを最大50件、設定を保存したサイトを最大50件まで保存し、古いものは自動で削除します。</li>
-        <li>ライセンスキー、ライセンスインスタンスの名前と ID、最後にライセンスを確認した日時、有効期限、Pro かどうか（Pro のみ）</li>
+        <li>ライセンスキー、このブラウザのライセンス名（本拡張が作る無作為の名前）、最後にライセンスを確認した日時、有効期限（バージョン 2.4.0 より前に購入したライセンスのみ）、Pro かどうか（Pro のみ）</li>
       </ul>
       <h3>3.2 Chrome のローカルストレージ（このブラウザだけ）</h3>
       <ul>
@@ -515,19 +551,25 @@
       <p>これらのデータが当方に送られることはありません。</p>
 
       <h2>4. 第三者への送信</h2>
-      <h3>4.1 Lemon Squeezy（Pro の購入とライセンス）</h3>
+      <h3>4.1 Stripe と当方のライセンスサーバー（Pro の購入とライセンス）</h3>
       <p>
-        Pro を購入すると、本拡張は Lemon Squeezy のチェックアウトを新しいタブで開きます。本拡張はカード番号、口座情報、請求先住所を見ることも保存することもありません。販売者（Merchant of Record）である Lemon Squeezy が、販売に必要な情報（氏名、メールアドレス、支払い方法、請求・税務情報、注文記録など）を、同社の
-        <a href="https://www.lemonsqueezy.com/privacy" rel="noopener noreferrer">プライバシーポリシー</a>と
-        <a href="https://www.lemonsqueezy.com/buyer-terms" rel="noopener noreferrer">購入者規約</a>に従って処理します。
+        Pro を購入すると、本拡張は Stripe のチェックアウト（buy.stripe.com）を新しいタブで開きます。販売には Stripe の Managed Payments を使い、チェックアウトとレシートには、注文が Stripe のサービスである <strong>Link</strong> を通じて販売されたと表示されます。Link が代金を受け取り、税、レシート、返金、支払いの異議申し立てを取り扱います。本拡張はカード番号、口座情報、請求先住所を見ることも保存することもありません。販売に必要な情報（メールアドレス、支払い方法、請求・税務情報、注文記録など）は、Stripe と Link が、Link の<a href="https://link.com/terms" rel="noopener noreferrer">利用規約</a>と<a href="https://link.com/privacy" rel="noopener noreferrer">プライバシーポリシー</a>に従って処理します。
       </p>
-      <p>ライセンスキーを入力したとき、およびキーが保存されている間はおおよそ1日1回、本拡張は Lemon Squeezy の License API（api.lemonsqueezy.com）へ次を送信します。</p>
+      <p>支払いのあと、Stripe はブラウザを当方のライセンスサーバーのページ（ghost-video-dial-license.ogiharadevelopment.workers.dev/thanks）へ、チェックアウトの ID を付けて移動させます。サーバーは、Pro の代金が支払われたかを確かめるためだけに、そのチェックアウトを Stripe に問い合わせ、ライセンスキーを表示します。ライセンスサーバーが保存するのは次のものです。</p>
+      <ul>
+        <li>ライセンス（無作為のライセンス ID とキー）とチェックアウトの ID（ページを開き直したときに同じキーを表示するため）</li>
+        <li>支払いに使ったメールアドレスの一方向ハッシュ（SHA-256）。アドレスそのものは保存しません。キーをなくした方から、そのアドレスでお問い合わせがあったときに、キーを探すためです。</li>
+      </ul>
+      <p>ブラウザでライセンスを有効にするとき・解除するとき（ポップアップの「適用」「ライセンスを解除」）、本拡張はライセンスサーバーへ次を送信します。</p>
       <ul>
         <li>ライセンスキー</li>
-        <li>ライセンスインスタンスの名前と ID（有効化の台数を数えるため）</li>
+        <li>このブラウザのライセンス名（本拡張が作る無作為の名前。1つのキーで5つのブラウザまでと数えるため）</li>
       </ul>
       <p>
-        Lemon Squeezy の応答には、そのキーの注文の情報（ストアと商品、購入者の氏名とメールアドレスなど）が含まれます。本拡張が使うのは、キーが本拡張のものかを確かめるためのストアと商品、およびライセンスの状態と有効期限だけで、それ以外は保存しません。
+        サーバーは、キーごとにライセンス名の一覧を保存します。閲覧や視聴の情報は送りません。通常のウェブサイトと同じく、サーバーには通信ごとに IP アドレスとブラウザの基本的な情報が届きます。サーバーは Cloudflare 上で動いており、これらは Cloudflare が同社の<a href="https://www.cloudflare.com/ja-jp/privacypolicy/" rel="noopener noreferrer">プライバシーポリシー</a>に従って処理します。当方はこれらを保存しません。
+      </p>
+      <p>
+        <strong>Lemon Squeezy で購入したライセンス</strong>（バージョン 2.4.0 より前）：キーが保存されている、または入力された場合、本拡張はそのキーとこのブラウザのライセンス名をライセンスサーバーへ送り、新しいキーに交換します。古いキーを確かめるため、サーバーは Lemon Squeezy の License API（api.lemonsqueezy.com）が応答する間に一度だけ問い合わせ、古いキーの一方向ハッシュを保存します。
       </p>
       <h3>4.2 本拡張を使うサイト</h3>
       <p>
@@ -566,19 +608,19 @@
       <h2>5. 権限の用途</h2>
       <ul>
         <li><strong>storage</strong> — 設定とライセンス情報の保存（3章）</li>
-        <li><strong>alarms</strong> — Pro ライセンスの確認（約1日1回）</li>
+        <li><strong>alarms</strong> — 保存した Pro ライセンスの確認（約1日1回。ブラウザの中で行い、通信しません）</li>
         <li><strong>scripting</strong> — Netflix、プライムビデオ、許可したサイトでゴーストエリアを動かす</li>
         <li><strong>activeTab</strong> — 今のタブのサイトをポップアップに表示し、そこで本拡張を許可できるようにする</li>
         <li><strong>www.youtube.com</strong> — YouTube でゴーストエリアを動かす</li>
-        <li><strong>api.lemonsqueezy.com</strong> — Pro ライセンスの有効化と確認</li>
         <li><strong>任意：netflix.com、およびウェブサイト（http／https）</strong> — ポップアップで Netflix、プライムビデオ、または特定のサイトを許可したときだけ、そのサイトに限って求めます</li>
       </ul>
+      <p>ライセンスサーバーとの通信には、サイトの権限を使いません（サーバーの側で本拡張からの通信を許可しています）。</p>
 
       <h2>6. 収集しない情報</h2>
       <ul>
         <li>視聴・閲覧・検索の履歴、訪れたページの内容</li>
-        <li>カード番号などの決済情報（Lemon Squeezy 側で処理されます）</li>
-        <li>購入時に Lemon Squeezy に提供する情報以外の個人情報</li>
+        <li>カード番号などの決済情報（Stripe と Link の側で処理されます）</li>
+        <li>購入時に提供する情報以外の個人情報（そのうちライセンスサーバーが保存するのは、メールアドレスの一方向ハッシュだけです）</li>
         <li>位置情報</li>
         <li>ウェブサイトで入力した内容</li>
       </ul>
@@ -594,17 +636,17 @@
 
       <h2>9. 保存期間と削除</h2>
       <p>
-        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが削除されます。注文とライセンスの記録は、Lemon Squeezy が同社の方針に従って保存します。X のタグが受け取った情報は、X が同社の方針に従って保存します（4.4）。お礼のページの印は、そのサイトのデータを消去するまでブラウザに残ります。
+        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが、ライセンスサーバーからこのブラウザのライセンス名が削除されます。ライセンスサーバーは、キーが使い続けられるよう、ライセンスの販売とサポートを続ける間、ライセンスの記録（4.1）を保存します。削除を希望する場合はお問い合わせください（削除すると、そのキーは新しいブラウザで有効にできなくなります）。注文の記録は、Stripe と Link が各社の方針に従って保存します。X のタグが受け取った情報は、X が同社の方針に従って保存します（4.4）。お礼のページの印は、そのサイトのデータを消去するまでブラウザに残ります。
       </p>
 
       <h2>10. 日本国外の利用者</h2>
-      <p>Lemon Squeezy は、同社の方針と適用される法令（税法を含む）に従い、決済とライセンスの情報を他の国で処理することがあります。X は、タグが受け取った情報（4.4）を日本国外で処理することがあります。欧州のタイムゾーンのブラウザでは、タグを読み込みません。本拡張自体は、閲覧や視聴のデータをどこにも送信しません。</p>
+      <p>Stripe と Link は、各社の方針と適用される法令（税法を含む）に従い、決済の情報を他の国で処理することがあります。ライセンスサーバーは Cloudflare のネットワーク上で動いており、通信が日本国外で処理されることがあります。X は、タグが受け取った情報（4.4）を日本国外で処理することがあります。欧州のタイムゾーンのブラウザでは、タグを読み込みません。本拡張自体は、閲覧や視聴のデータをどこにも送信しません。</p>
 
       <h2>11. 本ポリシーの変更</h2>
       <p>本ポリシーは更新することがあります。更新のたびに上の「最終更新日」を改め、重要な変更は Chrome ウェブストアの掲載ページや更新のお知らせでもお知らせします。</p>
 
       <h2>12. お問い合わせ</h2>
-      <p>Chrome ウェブストアの本拡張の掲載ページにある連絡先、または Lemon Squeezy の購入レシートへの返信でご連絡ください。</p>
+      <p>Chrome ウェブストアの本拡張の掲載ページにある連絡先、または<a href="tokushoho.html">特定商取引法に基づく表記</a>のメールアドレスへご連絡ください。</p>
 
       <hr />
 
@@ -612,18 +654,17 @@
       <h1 id="ja-terms">販売条件（返金・有効期間）</h1>
       <p class="meta">
         <strong>Ghost Video Dial — Pro</strong><br />
-        最終更新日: 2026年12月3日
+        最終更新日: 2026年12月17日
       </p>
       <p>
-        本販売条件は有料の Pro ライセンスについて定め、Lemon Squeezy の
-        <a href="https://www.lemonsqueezy.com/buyer-terms" rel="noopener noreferrer">購入者規約</a>とあわせて適用されます。支払いそのものについては、チェックアウト画面の表示と Lemon Squeezy の規約が優先します。情報の取り扱いは
+        本販売条件は有料の Pro ライセンスについて定め、Link の<a href="https://link.com/terms" rel="noopener noreferrer">利用規約</a>とあわせて適用されます。支払いそのものについては、チェックアウト画面の表示と Link の規約が優先します。情報の取り扱いは
         <a href="#ja">プライバシーポリシー</a>を見てください。販売事業者の情報は
         <a href="tokushoho.html">特定商取引法に基づく表記</a>にあります。
       </p>
 
       <h2>1. 販売者と提供者</h2>
       <p>
-        Pro ライセンスは、販売者（Merchant of Record）である <strong>Lemon Squeezy</strong> が利用者に販売し、代金の受け取り、税、請求書、返金を取り扱います。本拡張とその Pro 機能は、本拡張の<strong>開発者</strong>が提供・サポートします。Google は Pro を販売しません。
+        代金の支払いは Stripe の Managed Payments を通して行います。チェックアウトとレシートには、注文が Stripe のサービスである <strong>Link</strong> を通じて販売されたと表示され、Link が代金の受け取り、税、レシート、返金、支払いの異議申し立てを取り扱います。本拡張とその Pro 機能は、本拡張の<strong>開発者</strong>が提供・サポートします。Google は Pro を販売しません。
       </p>
 
       <h2>2. 購入する内容</h2>
@@ -634,14 +675,12 @@
         <li>サイト別の設定をすべてのスロットで</li>
       </ul>
       <p>スロット群1と、ゴーストエリアの上で Ctrl キーを短く押して切り替えるスロット群2は、どちらも無料版で使えます。</p>
-      <p>無料版は支払いなしで使い続けられます。価格と通貨は、支払い前に Lemon Squeezy のチェックアウトに表示されます。居住地によっては税が加算されます。</p>
+      <p>無料版は支払いなしで使い続けられます。価格は 900円（税込）です。価格と通貨は支払い前にチェックアウトに表示されます。日本国外では現地の通貨で表示され、税は居住地の法令に従って扱われることがあります。</p>
 
-      <h2>3. 1年ライセンス（自動更新なし）</h2>
+      <h2>3. 買い切りライセンス</h2>
+      <p>Pro は<strong>買い切り</strong>です。1回の支払いで、期限なく使えます。自動更新や追加の請求はありません。</p>
       <p>
-        1回の購入で、購入日から約<strong>1年間</strong>の Pro ライセンスが付与されます（正確な終了日は Lemon Squeezy がキーに設定する日付です）。これは<strong>都度払い</strong>で、自動更新はなく、新しいチェックアウトを完了しない限り追加の請求はありません。
-      </p>
-      <p>
-        支払い後、Lemon Squeezy からライセンスキーがメールで届きます。本拡張のポップアップに入力してください。1年が終わるとキーは期限切れになり、無料版に戻ります。続ける場合は新しい1年ライセンスを購入し、新しいキーを入力してください。これは継続課金ではなく新しい購入です。
+        支払いの直後に移動するページに、ライセンスキーが表示されます。<strong>キーはメールでは届きません</strong>ので、保存しておいてください。本拡張のポップアップに入力すると Pro が使えるようになります。キーをなくした場合は、支払いに使ったメールアドレスを添えてお問い合わせください。
       </p>
       <p>
         1つのキーは、同時に<strong>5つのブラウザ</strong>まで有効にできます（Chrome のプロファイルごとに1つと数え、再インストールでも1つ使うことがあります）。別のブラウザで使うときは、使わなくなったブラウザで「ライセンスを解除」してください。解除できない場合はお問い合わせいただければ、古い有効化を消去します。
@@ -652,19 +691,18 @@
         <li>解約するサブスクリプションはなく、次回の請求予定もありません。</li>
         <li>ポップアップの「ライセンスを解除」は、そのブラウザから Pro を外すだけです。</li>
         <li>アンインストールすると端末上の設定が消えます。請求は発生しません。</li>
-        <li>途中で Pro の利用をやめても、残りの期間の返金は原則ありません。</li>
       </ul>
 
       <h2>5. 返金</h2>
       <p>
-        Pro はデジタルライセンスです。返金の希望は、開発者と Lemon Squeezy が個別に判断します。キーの発行後・利用開始後の返金は、通常お受けできません。Lemon Squeezy が同社の購入者規約に基づいて裁量で返金する場合があります。お住まいの国の消費者法で認められた権利は、この条件によって制限されません。
+        Pro はデジタルライセンスです。返金の希望は、開発者が個別に判断します。キーの発行後・利用開始後の返金は、通常お受けできません。Stripe（Link）が同社の規約に基づいて裁量で返金する場合もあります。お住まいの国の消費者法で認められた権利は、この条件によって制限されません。返金されたキーは、新しいブラウザで有効にできなくなります。
       </p>
-      <p>返金を希望する場合は、Chrome ウェブストアの掲載ページの連絡先、または Lemon Squeezy のレシートへの返信で、注文番号と購入時のメールアドレスを添えてご連絡ください。</p>
+      <p>返金を希望する場合は、Chrome ウェブストアの掲載ページの連絡先へ、購入時のメールアドレスを添えてご連絡ください。</p>
 
       <h2>6. 以前に購入したライセンス</h2>
       <ul>
         <li><em>On the Sofa for YouTube</em> として購入したライセンスは、Ghost Video Dial でもそのまま使えます。</li>
-        <li>1年プランの導入前に販売した買い切り（lifetime）のライセンスは、追加の支払いなしで有効です。1年で期限切れにはなりません。</li>
+        <li>Lemon Squeezy で購入したライセンスは、その終了日まで使えます。1年ライセンスはその1年が終わるまで、買い切り（lifetime）のライセンスは期限なく使えます。バージョン 2.4.0 からは、本拡張が保存済みのキーを自動で新しいキーに交換します。一度交換されたキーは、ほかのブラウザでも古いキーのまま入力できます。交換されていないキーは、Lemon Squeezy の終了（2027年3月31日）のあと受け付けられなくなることがあるため、それまでに一度、本拡張を開いてください。</li>
       </ul>
 
       <h2>7. 対応サイトについて</h2>
@@ -674,9 +712,7 @@
 
       <h2>8. お問い合わせ</h2>
       <p>
-        Chrome ウェブストアの掲載ページの連絡先、または Lemon Squeezy の購入レシートからご連絡ください。注文とキーは Lemon Squeezy の
-        <a href="https://app.lemonsqueezy.com/my-orders" rel="noopener noreferrer">My Orders</a>
-        でも確認できます。
+        Chrome ウェブストアの掲載ページの連絡先、または<a href="tokushoho.html">特定商取引法に基づく表記</a>のメールアドレスへご連絡ください。レシートは Link からメールで届きます。
       </p>
     </div>
   </body>
