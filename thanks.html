@@ -15,6 +15,9 @@
         - Global Privacy Control is not on.
       ?dry shows what the page would do and sends nothing (for checking).
       The privacy policy (ghost-video-dial-policy.html, section 4.4) describes this.
+
+      A campaign notice (.campaign) stays hidden except between its data-from and data-until
+      (ISO times with the zone). For another campaign, change those, the text and the link.
     -->
     <style>
       :root {
@@ -55,6 +58,8 @@
       li { margin-bottom: 0.6rem; }
       .demo { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 1.2rem 0 0.4rem; }
       .panel { background: var(--panel); border-radius: 10px; padding: 0.9rem 1.1rem; margin-top: 1.5rem; }
+      .campaign { border: 1px solid var(--accent); border-radius: 10px; padding: 0.9rem 1.1rem; margin-top: 1.5rem; }
+      .campaign p { margin: 0.2rem 0; }
       .note { font-size: 0.85rem; color: var(--muted); }
       footer { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
       [hidden] { display: none !important; }
@@ -83,6 +88,13 @@
       <div class="panel">
         Netflix やプライムビデオでは、拡張機能のアイコンを開き、そのサイトのページで使用を許可すると使えます。
       </div>
+
+      <aside class="campaign" data-from="2026-12-19T19:40:00+09:00" data-until="2027-01-08T23:59:59+09:00" hidden>
+        <p><strong>🎁 Pro 版が先着100名に当たるキャンペーン中（1月8日まで）</strong></p>
+        <p>X でフォローとリポストをすると、その場で抽選できます（当選確率10%）。はずれても、Pro の30%オフクーポンをお渡しします。</p>
+        <p><a href="https://ghost-video-dial-license.ogiharadevelopment.workers.dev/campaign" target="_blank" rel="noopener">抽選ページを見る</a></p>
+        <p class="note">参加できる方の条件などは<a href="campaign.html" target="_blank" rel="noopener">応募規約</a>をご覧ください。</p>
+      </aside>
 
       <footer>
         <p>
@@ -123,6 +135,14 @@
     </main>
 
     <p id="dry" hidden></p>
+
+    <script>
+      // Campaign notices: shown only during their period.
+      document.querySelectorAll(".campaign").forEach(function (el) {
+        var now = Date.now();
+        el.hidden = !(now >= Date.parse(el.dataset.from) && now <= Date.parse(el.dataset.until));
+      });
+    </script>
 
     <script>
       (function () {
