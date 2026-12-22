@@ -109,7 +109,7 @@
     <h1 id="privacy">Privacy Policy</h1>
     <p class="meta">
       <strong>Ghost Video Dial</strong> (formerly On the Sofa for YouTube)<br />
-      Last updated: December 17, 2026
+      Last updated: December 22, 2026
     </p>
     <p class="note">
       Price, the one-time license, and refunds are in
@@ -128,7 +128,8 @@
       <li>
         The Extension works inside your browser. It does <strong>not</strong> send your viewing history, the pages
         you visit, or what you do on them to us or to anyone else. The only server we run is a license server,
-        and it receives only what section 4.1 lists.
+        and all it receives from the Extension is what section 4.1 lists. The same server also hosts a giveaway
+        page, which is separate from the Extension (section 4.5).
       </li>
       <li>
         It runs on YouTube from installation. On Netflix, Prime Video, and every other site it runs
@@ -310,6 +311,44 @@
       browser for that website (localStorage “gvdInstallCounted”) so that it does not count you twice.
     </p>
 
+    <h3 id="giveaway">4.5 Giveaways on X (only if you enter)</h3>
+    <p>
+      The page for our giveaways on X (ghost-video-dial-license.ogiharadevelopment.workers.dev/campaign) is a
+      website, not part of the Extension. Entering is optional, and the page uses none of your Extension settings,
+      sites, or viewing.
+    </p>
+    <p><strong>What we read.</strong> If you choose to sign in with X and allow it, the page reads the following once:</p>
+    <ul>
+      <li>your X ID, display name, username, profile picture, account creation date, and whether the account is public;</li>
+      <li>whether you follow @OgiDevelopment;</li>
+      <li>up to 5 of your latest posts made after the giveaway post.</li>
+    </ul>
+    <p>
+      The display name, username, and profile picture are used only to show, on the page after sign-in, which X
+      account is signed in. The rest is used to check the entry conditions.
+    </p>
+    <p>
+      <strong>What we keep.</strong> A one-way keyed hash of your X ID, the result and time of the draw, and the
+      license ID if you won. We do not keep your display name, username, profile picture, posts, or X access token.
+      We also keep plain counts of sign-ins and outcomes that are not tied to anyone.
+    </p>
+    <p>
+      <strong>Why.</strong> To allow one draw per account, to show a winner’s key again, and to avoid giving the
+      same person another prize in later giveaways. We do not sell or share this information or use it for advertising.
+    </p>
+    <p>
+      <strong>Cookie.</strong> A cookie that lasts at most 10 minutes (gvd_cp_state) checks that the sign-in
+      finished in the browser that started it.
+    </p>
+    <p>
+      <strong>X’s tag.</strong> The entry page, before you sign in, may load X’s website tag (static.ads-twitter.com)
+      to measure our X ads and improve their delivery. X Corp. then receives the page address and a page view event,
+      your IP address, information about your browser and device, and X’s cookies and identifiers, as described in
+      section 4.4. The tag is not loaded when Global Privacy Control is on or the browser is in a European time zone,
+      and it is not on the pages after sign-in.
+    </p>
+    <p>To have your record deleted, contact us (section 12). Each giveaway’s own rules set out who can enter.</p>
+
     <h2>5. Permissions and why they are used</h2>
     <ul>
       <li><strong>storage</strong> — keep settings and license details (section 3)</li>
@@ -329,8 +368,8 @@
       <li>Viewing, browsing, or search history, and the content of pages you visit</li>
       <li>Payment card numbers or other payment credentials (these stay with Stripe and Link)</li>
       <li>
-        Personal information beyond what you give at checkout (of that, the license server keeps only a one-way
-        hash of the email address)
+        Personal information beyond what you give at checkout or when you enter a giveaway (of that, the license
+        server keeps only a one-way hash of the email address and what section 4.5 lists)
       </li>
       <li>Location</li>
       <li>What you type on websites</li>
@@ -359,14 +398,16 @@
       supported, so that the key keeps working; to have yours deleted, contact support (the key then stops
       working in new browsers). Stripe and Link keep order records under their own policies.
       X keeps the information its tag received under its own policies (section 4.4); the thank-you page’s flag stays
-      in your browser until you clear that website’s data.
+      in your browser until you clear that website’s data. Giveaway records (section 4.5) are kept so that the same
+      person is not given another prize in a later giveaway; we delete yours when you ask, or when we learn that the
+      X account was deleted, made private, or suspended.
     </p>
 
     <h2>10. Users outside Japan</h2>
     <p>
       Stripe and Link may process payment data in other countries under their own policies and the law that
       applies (including tax law). The license server runs on Cloudflare’s network, which may handle requests
-      outside your country. X may process the information its tag receives (section 4.4) outside
+      outside your country. X may process the information its tag receives (sections 4.4 and 4.5) outside
       your country; the tag is not loaded for browsers in a European time zone. The Extension itself sends no
       browsing or viewing data anywhere.
     </p>
@@ -490,7 +531,7 @@
       <h1>プライバシーポリシー</h1>
       <p class="meta">
         <strong>Ghost Video Dial</strong>（旧 On the Sofa for YouTube）<br />
-        最終更新日: 2026年12月17日
+        最終更新日: 2026年12月22日
       </p>
       <p class="note">
         価格・買い切りライセンス・返金は <a href="#ja-terms">販売条件</a> にあります。この章は情報の取り扱いを説明します。
@@ -502,7 +543,7 @@
 
       <h2>1. 概要</h2>
       <ul>
-        <li>本拡張はブラウザの中で動きます。視聴履歴、訪れたページ、そこでの操作を、当方や第三者に送信しません。当方が運用するサーバーはライセンスサーバーだけで、受け取るのは 4.1 に記したものだけです。</li>
+        <li>本拡張はブラウザの中で動きます。視聴履歴、訪れたページ、そこでの操作を、当方や第三者に送信しません。当方が運用するサーバーはライセンスサーバーだけで、本拡張から受け取るのは 4.1 に記したものだけです。同じサーバーに、本拡張とは別のプレゼントキャンペーンのページがあります（4.5）。</li>
         <li>YouTube ではインストール直後から動きます。Netflix、プライムビデオ、その他のサイトでは、<strong>ポップアップでそのサイトを許可したときだけ</strong>動きます。許可はいつでも取り消せます。</li>
         <li>設定、ライセンス情報、使ったサイトの一覧は、Chrome 自身のストレージに保存されます（3章）。</li>
         <li>本拡張自体が行う通信は、Pro ライセンスをブラウザで有効にするとき・解除するときの、当方のライセンスサーバー（ghost-video-dial-license.ogiharadevelopment.workers.dev）との通信だけです。保存したライセンスの毎日の確認は、通信せずにブラウザの中で行います。Pro を購入するときは、Stripe のチェックアウトが新しいタブで開きます。</li>
@@ -602,8 +643,31 @@
         利用目的は、X の広告からどれだけインストールにつながったかを知り、広告の配信を改善・制限すること（すでにインストールした人に広告を出さない、など）です。当方が X から受け取るのは集計とレポートだけで、そこから利用者を特定することはできません。X はこの情報を同社の<a href="https://x.com/ja/privacy" rel="noopener noreferrer">プライバシーポリシー</a>に従って取り扱います。広告へのデータの利用は、X のアカウントの「プライバシーと安全」の設定で制限できます。また、二重に数えないため、このページはブラウザのそのサイト用の保存領域に印（localStorage「gvdInstallCounted」）を残します。
       </p>
       <p class="note">
-        電気通信事業法の外部送信規律に基づく公表事項：送信先は X Corp.、送信される情報は上の3項目、利用目的は上記のとおりです。送信はこのお礼のページでだけ行い、本拡張そのものは行いません。
+        電気通信事業法の外部送信規律に基づく公表事項：送信先は X Corp.、送信される情報は上の3項目、利用目的は上記のとおりです。送信はこのお礼のページと、プレゼントキャンペーンのページの入口（4.5）でだけ行い、本拡張そのものは行いません。
       </p>
+
+      <h3 id="ja-giveaway">4.5 X のプレゼントキャンペーン（参加する方だけ）</h3>
+      <p>
+        X で行うプレゼントキャンペーンの抽選ページ（ghost-video-dial-license.ogiharadevelopment.workers.dev/campaign）は、本拡張の一部ではなくウェブサイトです。参加は任意で、本拡張の設定・サイト・視聴の情報は使いません。
+      </p>
+      <p><strong>読み取る情報。</strong>「X でログインして抽選する」を押し、X で許可すると、次の情報をその場で一度だけ読み取ります。</p>
+      <ul>
+        <li>X の ID、表示名、ユーザー名、アイコン、アカウントの作成日、公開かどうか</li>
+        <li>@OgiDevelopment をフォローしているか</li>
+        <li>キャンペーンの投稿より後の、最新の投稿5件まで</li>
+      </ul>
+      <p>表示名、ユーザー名、アイコンは、どの X アカウントでログインしたかをログイン後のページに表示するためだけに使います。ほかの情報は、参加の条件を確かめるために使います。</p>
+      <p>
+        <strong>保存する情報。</strong>X の ID を元に戻せない形に変換した値、抽選の結果と日時、当たりの場合はライセンスの ID です。表示名、ユーザー名、アイコン、投稿、X へのログインの許可（トークン）は保存しません。このほか、ログインを始めた回数と、抽選の結果やお断りした理由ごとの回数を、どなたのものか分からない数だけで記録します。
+      </p>
+      <p>
+        <strong>利用目的。</strong>同じアカウントで二度抽選できないようにすること、当たりのキーをもう一度表示すること、今後のキャンペーンで同じ方に重ねて当たりを出さないことです。この情報を販売・共有したり、広告に使ったりしません。
+      </p>
+      <p><strong>Cookie。</strong>ログインが同じブラウザで行われたことを確かめるため、最長10分で消える Cookie（gvd_cp_state）を使います。</p>
+      <p>
+        <strong>X の計測タグ。</strong>ページの入口（ログインの前）では、X の広告の効果を測り、配信を改善するため、X のウェブサイトタグ（static.ads-twitter.com）を読み込むことがあります。送信先は X Corp.、送信される情報は、ページのアドレスと閲覧のイベント、IP アドレス、ブラウザと端末の情報、X の Cookie や識別子です（取り扱いは 4.4 と同じです）。Global Privacy Control が有効なとき、またはブラウザのタイムゾーンが欧州のときは読み込みません。ログインした後のページには入っていません。
+      </p>
+      <p>記録の削除を希望する方は、12章の連絡先へご連絡ください。参加の条件は、各キャンペーンの応募規約に記します。</p>
 
       <h2>5. 権限の用途</h2>
       <ul>
@@ -620,7 +684,7 @@
       <ul>
         <li>視聴・閲覧・検索の履歴、訪れたページの内容</li>
         <li>カード番号などの決済情報（Stripe と Link の側で処理されます）</li>
-        <li>購入時に提供する情報以外の個人情報（そのうちライセンスサーバーが保存するのは、メールアドレスの一方向ハッシュだけです）</li>
+        <li>購入時に提供する情報と、キャンペーンに参加したときの情報（4.5）以外の個人情報（ライセンスサーバーが保存するのは、メールアドレスの一方向ハッシュと、4.5 に記したものだけです）</li>
         <li>位置情報</li>
         <li>ウェブサイトで入力した内容</li>
       </ul>
@@ -636,11 +700,11 @@
 
       <h2>9. 保存期間と削除</h2>
       <p>
-        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが、ライセンスサーバーからこのブラウザのライセンス名が削除されます。ライセンスサーバーは、キーが使い続けられるよう、ライセンスの販売とサポートを続ける間、ライセンスの記録（4.1）を保存します。削除を希望する場合はお問い合わせください（削除すると、そのキーは新しいブラウザで有効にできなくなります）。注文の記録は、Stripe と Link が各社の方針に従って保存します。X のタグが受け取った情報は、X が同社の方針に従って保存します（4.4）。お礼のページの印は、そのサイトのデータを消去するまでブラウザに残ります。
+        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが、ライセンスサーバーからこのブラウザのライセンス名が削除されます。ライセンスサーバーは、キーが使い続けられるよう、ライセンスの販売とサポートを続ける間、ライセンスの記録（4.1）を保存します。削除を希望する場合はお問い合わせください（削除すると、そのキーは新しいブラウザで有効にできなくなります）。注文の記録は、Stripe と Link が各社の方針に従って保存します。X のタグが受け取った情報は、X が同社の方針に従って保存します（4.4）。お礼のページの印は、そのサイトのデータを消去するまでブラウザに残ります。キャンペーンの記録（4.5）は、今後のキャンペーンで同じ方に重ねて当たりを出さないために保存します。削除のご希望を受けたとき、または X のアカウントが削除・非公開・凍結されたことが分かったときは、削除します。
       </p>
 
       <h2>10. 日本国外の利用者</h2>
-      <p>Stripe と Link は、各社の方針と適用される法令（税法を含む）に従い、決済の情報を他の国で処理することがあります。ライセンスサーバーは Cloudflare のネットワーク上で動いており、通信が日本国外で処理されることがあります。X は、タグが受け取った情報（4.4）を日本国外で処理することがあります。欧州のタイムゾーンのブラウザでは、タグを読み込みません。本拡張自体は、閲覧や視聴のデータをどこにも送信しません。</p>
+      <p>Stripe と Link は、各社の方針と適用される法令（税法を含む）に従い、決済の情報を他の国で処理することがあります。ライセンスサーバーは Cloudflare のネットワーク上で動いており、通信が日本国外で処理されることがあります。X は、タグが受け取った情報（4.4、4.5）を日本国外で処理することがあります。欧州のタイムゾーンのブラウザでは、タグを読み込みません。本拡張自体は、閲覧や視聴のデータをどこにも送信しません。</p>
 
       <h2>11. 本ポリシーの変更</h2>
       <p>本ポリシーは更新することがあります。更新のたびに上の「最終更新日」を改め、重要な変更は Chrome ウェブストアの掲載ページや更新のお知らせでもお知らせします。</p>
