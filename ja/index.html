@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../img/icon128.png">
 <link rel="stylesheet" href="../site.css">
-<!-- No analytics, ad tags or cookies on this page. -->
+<!-- X's ad tag is at the end of the body (policy section 4.6). No other analytics or ad tags. ?dry leaves it out. -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ghost Video Dial","applicationCategory":"BrowserApplication","browserRequirements":"Google Chrome or Microsoft Edge (desktop)","inLanguage":"ja","url":"https://ogiharadevelopment.github.io/GhostVideoDial/ja/","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"荻原 功"}}
 </script>
@@ -35,6 +35,7 @@
     <p class="lead">YouTube や Netflix を見ながら、1秒・5秒・10秒の巻き戻しと早送り、倍速、音量を、マウスホイールで操作できる無料の拡張機能です。<b>操作のガイドは動画のすぐ外に出るので、映像を隠しません。</b></p>
     <p class="ctas"><a class="cta" href="https://chromewebstore.google.com/detail/lmngfodipgjkioibfidngohekngkikdf?utm_source=site_ja&amp;utm_medium=referral&amp;utm_campaign=landing">拡張機能を Chrome に追加（無料）</a> <a class="cta alt" href="https://microsoftedge.microsoft.com/addons/detail/ejodcpnhanakklafaniicjbcgmklpfee">拡張機能を Edge に追加（無料）</a></p>
     <p class="small">パソコン版の Chrome と Microsoft Edge 用です。会員登録はありません。</p>
+    <p class="campaign" id="campaign">Pro が抽選で100名に当たるキャンペーンを開催中です（1月8日まで）。<a href="https://ghost-video-dial-license.ogiharadevelopment.workers.dev/campaign">応募はこちら</a></p>
     <h2 class="first">インストールせずに、ここで試せます</h2>
     <iframe class="demo" id="demo" src="https://ghost-video-dial-license.ogiharadevelopment.workers.dev/demo/" title="Ghost Video Dial を試す" allow="fullscreen"></iframe>
 
@@ -86,7 +87,7 @@
     </div>
 
     <h2>よくある質問</h2>
-    <details><summary>視聴履歴はどこかに送られますか？</summary><p>送りません。拡張機能は、見ている動画やページの内容を、開発者にも第三者にも送信しません。通信するのは、Pro のライセンスを有効にするときと解除するときだけです。インストールの直後に一度だけ開くお礼のページでは、広告の効果を測る計測タグを使うことがあります。詳しくは<a href="../ghost-video-dial-policy.html">プライバシーポリシー</a>をご覧ください。</p></details>
+    <details><summary>視聴履歴はどこかに送られますか？</summary><p>送りません。拡張機能は、見ている動画やページの内容を、開発者にも第三者にも送信しません。通信するのは、Pro のライセンスを有効にするときと解除するときだけです。このページと、インストールの直後に一度だけ開くお礼のページでは、広告の効果を測る計測タグを使うことがあります。詳しくは<a href="../ghost-video-dial-policy.html">プライバシーポリシー</a>をご覧ください。</p></details>
     <details><summary>Microsoft Edge でも使えますか？</summary><p>はい。<a href="https://microsoftedge.microsoft.com/addons/detail/ejodcpnhanakklafaniicjbcgmklpfee">Microsoft Edge アドオンのページ</a>から追加してください。</p></details>
     <details><summary>スマートフォンで使えますか？</summary><p>いいえ。マウスのホイールかタッチパッドを使う、パソコン用の拡張機能です。</p></details>
     <details><summary>会社や学校のパソコンで追加できません。</summary><p>管理者が拡張機能の追加を制限していると、追加できないことがあります。その場合は、管理者にご確認ください。</p></details>
@@ -98,6 +99,7 @@
   </main>
 
   <footer>
+    <p>このページには、X の広告の効果を測るための計測タグ（X ピクセル）が入っています。このページを開いたことが X に送られます（ブラウザで Global Privacy Control を有効にしている場合は送りません）。</p>
     <nav>
       <a href="../ghost-video-dial-policy.html">プライバシーポリシーと販売条件</a>
       <a href="../tokushoho.html">特定商取引法に基づく表記</a>
@@ -114,6 +116,27 @@ addEventListener("message", (e) => {
   const f = document.getElementById("demo");
   if (e.source === f.contentWindow && e.data && e.data.gvdDemoHeight > 0) f.style.height = Math.min(1400, e.data.gvdDemoHeight) + "px";
 });
+</script>
+<script>
+// The giveaway line goes away when the giveaway ends (2027-01-08 23:59 JST).
+if (Date.now() >= Date.parse("2027-01-09T00:00:00+09:00")) document.getElementById("campaign").remove();
+
+// X's website tag: a page view for our X ads, the same event as the giveaway's entry page
+// (server/src/campaign.js), with the same opt-outs: Global Privacy Control, European time zones.
+(function () {
+  var tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var europe = /^Europe\//.test(tz) || /^Atlantic\/(Canary|Madeira|Azores|Reykjavik|Faroe)$/.test(tz) || tz === "Africa/Ceuta" || /^Asia\/(Nicosia|Famagusta)$/.test(tz);
+  var decision = location.hostname !== "ogiharadevelopment.github.io" ? "not-live"
+    : new URLSearchParams(location.search).has("dry") ? "dry"
+    : navigator.globalPrivacyControl === true ? "gpc"
+    : europe ? "europe" : "send";
+  document.documentElement.setAttribute("data-pixel", decision);
+  if (decision !== "send") return;
+  !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);},s.version="1.1",s.queue=[],u=t.createElement(n),u.async=!0,u.src="https://static.ads-twitter.com/uwt.js",a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,"script");
+  twq("config", "req4f");
+  twq("event", "tw-req4f-ro3u2", {});
+})();
 </script>
 </body>
 </html>
