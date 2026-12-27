@@ -109,7 +109,7 @@
     <h1 id="privacy">Privacy Policy</h1>
     <p class="meta">
       <strong>Ghost Video Dial</strong> (formerly On the Sofa for YouTube)<br />
-      Last updated: December 26, 2026
+      Last updated: December 27, 2026
     </p>
     <p class="note">
       Price, the one-time license, and refunds are in
@@ -143,13 +143,13 @@
       <li>Settings, license details, and a list of sites you used it on are kept in Chrome’s own storage (section 3).</li>
       <li>
         The only network communication of the Extension itself is with our license server (ghost-video-dial-license.ogiharadevelopment.workers.dev), when you
-        turn a Pro license on or off in a browser. The daily check of a stored license happens in your browser,
+        turn a Pro license on or off in a browser. The check of a stored license happens in your browser,
         without the network. Buying Pro opens Stripe’s checkout in a new tab.
       </li>
       <li>
         The Extension itself uses no analytics, advertising, or tracking tools, and we do not sell or share
-        personal information. Right after you install it, the Extension opens a thank-you web page once; that
-        page may use X’s ad measurement tag once to count the install (section 4.4).
+        personal information. Right after you install it, the Extension opens a thank-you web page once
+        (section 4.4). That page has no analytics or ad measurement tag.
       </li>
       <li>When you uninstall, Chrome may open an optional feedback form (Google Forms). Answering is voluntary.</li>
     </ul>
@@ -286,35 +286,18 @@
       You may close the tab without answering.
     </p>
 
-    <h3 id="thanks">4.4 Thank-you page after installation (X ad measurement)</h3>
+    <h3 id="thanks">4.4 Thank-you page after installation</h3>
     <p>
       Right after you install the Extension (not on updates), it opens a thank-you page
-      (ogiharadevelopment.github.io/GhostVideoDial/thanks.html) in a new tab, once. Only the display language and
-      the fact that it was opened by the installation are passed to the page. The page is a website, not part of
-      the Extension, and nothing from the Extension (settings, sites, viewing) is sent to it.
+      (ogiharadevelopment.github.io/GhostVideoDial/thanks.html) in a new tab, once. Only the display language is
+      passed to the page (versions up to 2.5.0 also pass the fact that it was opened by the installation; the page
+      does not use it). The page is a website, not part of the Extension, and nothing from the Extension (settings,
+      sites, viewing) is sent to it. The page has no analytics or ad measurement tag.
     </p>
     <p>
-      To measure our ads on X (formerly Twitter), the page loads X’s website tag (from static.ads-twitter.com)
-      and records an “install” event, <strong>once per browser</strong>, and only when:
-    </p>
-    <ul>
-      <li>the page was opened by the installation (not when you open it again later);</li>
-      <li>your browser’s time zone is not in Europe (the EEA, the United Kingdom, Switzerland): there the tag is not loaded;</li>
-      <li>Global Privacy Control is not turned on in your browser.</li>
-    </ul>
-    <p>When the tag is loaded, X Corp. receives:</p>
-    <ul>
-      <li>the page address and the install event;</li>
-      <li>your IP address, and information about your browser and device;</li>
-      <li>X’s cookies and identifiers, which X can link to your X account or to an X ad you saw.</li>
-    </ul>
-    <p>
-      Purpose: to know how many installs our X ads lead to, and to improve and limit their delivery (for example,
-      not showing the ads to people who already installed the Extension). We receive only totals and reports
-      from X and cannot identify you from them. X handles this information under its own
-      <a href="https://x.com/en/privacy" rel="noopener noreferrer">Privacy Policy</a>; you can limit the use of
-      your data for ads in your X account’s privacy and safety settings. The page also stores a flag in your
-      browser for that website (localStorage “gvdInstallCounted”) so that it does not count you twice.
+      Until December 27, 2026, the page could load X’s website tag once per browser to count installs from our X
+      ads. X keeps what the tag received then under its own
+      <a href="https://x.com/en/privacy" rel="noopener noreferrer">Privacy Policy</a>.
     </p>
 
     <h3 id="giveaway">4.5 Giveaways on X (only if you enter)</h3>
@@ -349,8 +332,11 @@
     <p>
       <strong>X’s tag.</strong> The entry page, before you sign in, may load X’s website tag (static.ads-twitter.com)
       to measure our X ads and improve their delivery. X Corp. then receives the page address and a page view event,
-      your IP address, information about your browser and device, and X’s cookies and identifiers, as described in
-      section 4.4. The tag is not loaded when Global Privacy Control is on or the browser is in a European time zone,
+      your IP address, information about your browser and device, and X’s cookies and identifiers, which X can link to
+      your X account or to an X ad you saw. We receive only totals and reports from X and cannot identify you from
+      them. X handles this information under its own
+      <a href="https://x.com/en/privacy" rel="noopener noreferrer">Privacy Policy</a>; you can limit the use of your
+      data for ads in your X account’s privacy and safety settings. The tag is not loaded when Global Privacy Control is on or the browser is in a European time zone,
       and it is not on the pages after sign-in.
     </p>
     <p>To have your record deleted, contact us (section 12). Each giveaway’s own rules set out who can enter.</p>
@@ -365,7 +351,7 @@
     <h2>5. Permissions and why they are used</h2>
     <ul>
       <li><strong>storage</strong> — keep settings and license details (section 3)</li>
-      <li><strong>alarms</strong> — check the stored Pro license about once a day (in the browser, without the network)</li>
+      <li><strong>alarms</strong> — versions up to 2.5.0 only: check the stored Pro license about once a day (in the browser, without the network)</li>
       <li><strong>scripting</strong> — run the ghost area on Netflix, Prime Video, and sites you allow</li>
       <li><strong>activeTab</strong> — show the current tab’s site in the popup, so you can allow the Extension there</li>
       <li><strong>www.youtube.com</strong> — run the ghost area on YouTube</li>
@@ -410,8 +396,8 @@
       server. The license server keeps license records (section 4.1) as long as the license is sold and
       supported, so that the key keeps working; to have yours deleted, contact support (the key then stops
       working in new browsers). Stripe and Link keep order records under their own policies.
-      X keeps the information its tag received under its own policies (section 4.4); the thank-you page’s flag stays
-      in your browser until you clear that website’s data. Giveaway records (section 4.5) are kept so that the same
+      X keeps the information its tag received under its own policies (sections 4.4 to 4.6); the flag that the
+      thank-you page left until December 27, 2026 stays in your browser until you clear that website’s data. Giveaway records (section 4.5) are kept so that the same
       person is not given another prize in a later giveaway; we delete yours when you ask, or when we learn that the
       X account was deleted, made private, or suspended.
     </p>
@@ -546,7 +532,7 @@
       <h1>プライバシーポリシー</h1>
       <p class="meta">
         <strong>Ghost Video Dial</strong>（旧 On the Sofa for YouTube）<br />
-        最終更新日: 2026年12月26日
+        最終更新日: 2026年12月27日
       </p>
       <p class="note">
         価格・買い切りライセンス・返金は <a href="#ja-terms">販売条件</a> にあります。この章は情報の取り扱いを説明します。
@@ -562,8 +548,8 @@
         <li>本拡張はブラウザの中で動きます。視聴履歴、訪れたページ、そこでの操作を、当方や第三者に送信しません。当方が運用するサーバーはライセンスサーバーだけで、本拡張から受け取るのは 4.1 に記したものだけです。同じサーバーに、本拡張とは別のプレゼントキャンペーンのページがあります（4.5）。</li>
         <li>YouTube ではインストール直後から動きます。Netflix、プライムビデオ、その他のサイトでは、<strong>ポップアップでそのサイトを許可したときだけ</strong>動きます。許可はいつでも取り消せます。</li>
         <li>設定、ライセンス情報、使ったサイトの一覧は、Chrome 自身のストレージに保存されます（3章）。</li>
-        <li>本拡張自体が行う通信は、Pro ライセンスをブラウザで有効にするとき・解除するときの、当方のライセンスサーバー（ghost-video-dial-license.ogiharadevelopment.workers.dev）との通信だけです。保存したライセンスの毎日の確認は、通信せずにブラウザの中で行います。Pro を購入するときは、Stripe のチェックアウトが新しいタブで開きます。</li>
-        <li>本拡張自体は、分析ツール、広告、トラッキングを使いません。個人情報を販売・共有しません。インストールの直後に一度だけ、お礼のウェブページを開きます。このページでは、インストールの数を測るため、X の広告計測タグを一度だけ使うことがあります（4.4）。</li>
+        <li>本拡張自体が行う通信は、Pro ライセンスをブラウザで有効にするとき・解除するときの、当方のライセンスサーバー（ghost-video-dial-license.ogiharadevelopment.workers.dev）との通信だけです。保存したライセンスの確認は、通信せずにブラウザの中で行います。Pro を購入するときは、Stripe のチェックアウトが新しいタブで開きます。</li>
+        <li>本拡張自体は、分析ツール、広告、トラッキングを使いません。個人情報を販売・共有しません。インストールの直後に一度だけ、お礼のウェブページを開きます。このページに、分析や広告計測のタグはありません（4.4）。</li>
         <li>アンインストール時に、任意のアンケート（Google フォーム）が開くことがあります。回答は任意です。</li>
       </ul>
 
@@ -639,27 +625,12 @@
         <a href="https://www.google.com/forms/about/" rel="noopener noreferrer">Google フォーム</a>のアンケートを新しいタブで開きます。回答した内容は開発者のために Google のシステムに保存されます。視聴データは含まれません。回答せずにタブを閉じてもかまいません。
       </p>
 
-      <h3 id="ja-thanks">4.4 インストール後のお礼のページ（X の広告計測）</h3>
+      <h3 id="ja-thanks">4.4 インストール後のお礼のページ</h3>
       <p>
-        本拡張は、インストールの直後に一度だけ（更新のときは開きません）、お礼のページ（ogiharadevelopment.github.io/GhostVideoDial/thanks.html）を新しいタブで開きます。ページに渡すのは、表示する言語と、インストールによって開いたことだけです。このページは本拡張の一部ではなくウェブサイトで、本拡張の設定・サイト・視聴の情報は送りません。
+        本拡張は、インストールの直後に一度だけ（更新のときは開きません）、お礼のページ（ogiharadevelopment.github.io/GhostVideoDial/thanks.html）を新しいタブで開きます。ページに渡すのは、表示する言語だけです（版 2.5.0 までは、インストールによって開いたことも渡しますが、ページでは使いません）。このページは本拡張の一部ではなくウェブサイトで、本拡張の設定・サイト・視聴の情報は送りません。分析や広告計測のタグはありません。
       </p>
-      <p>このページは、X（旧 Twitter）での広告の効果を測るため、X のウェブサイトタグ（static.ads-twitter.com）を読み込み、「インストール」のイベントを記録します。<strong>ブラウザごとに一度だけ</strong>で、次のときに限ります。</p>
-      <ul>
-        <li>インストールによってページが開いたとき（後で開き直したときは記録しません）</li>
-        <li>ブラウザのタイムゾーンが欧州（EEA、英国、スイス）でないとき（欧州ではタグを読み込みません）</li>
-        <li>ブラウザで Global Privacy Control が有効になっていないとき</li>
-      </ul>
-      <p>タグを読み込んだ場合、X Corp. に次の情報が送られます。</p>
-      <ul>
-        <li>ページのアドレスと、インストールのイベント</li>
-        <li>IP アドレス、ブラウザと端末の情報</li>
-        <li>X の Cookie や識別子（X は、これを利用者の X のアカウントや、見た X の広告と結び付けることがあります）</li>
-      </ul>
       <p>
-        利用目的は、X の広告からどれだけインストールにつながったかを知り、広告の配信を改善・制限すること（すでにインストールした人に広告を出さない、など）です。当方が X から受け取るのは集計とレポートだけで、そこから利用者を特定することはできません。X はこの情報を同社の<a href="https://x.com/ja/privacy" rel="noopener noreferrer">プライバシーポリシー</a>に従って取り扱います。広告へのデータの利用は、X のアカウントの「プライバシーと安全」の設定で制限できます。また、二重に数えないため、このページはブラウザのそのサイト用の保存領域に印（localStorage「gvdInstallCounted」）を残します。
-      </p>
-      <p class="note">
-        電気通信事業法の外部送信規律に基づく公表事項：送信先は X Corp.、送信される情報は上の3項目、利用目的は上記のとおりです。送信はこのお礼のページと、プレゼントキャンペーンのページの入口（4.5）、紹介ページの日本語版（4.6）でだけ行い、本拡張そのものは行いません。
+        2026年12月27日までは、X の広告によるインストールの数を測るため、X のウェブサイトタグをブラウザごとに一度だけ読み込むことがありました。そのときにタグが受け取った情報は、X が同社の<a href="https://x.com/ja/privacy" rel="noopener noreferrer">プライバシーポリシー</a>に従って取り扱います。
       </p>
 
       <h3 id="ja-giveaway">4.5 X のプレゼントキャンペーン（参加する方だけ）</h3>
@@ -681,7 +652,7 @@
       </p>
       <p><strong>Cookie。</strong>ログインが同じブラウザで行われたことを確かめるため、最長10分で消える Cookie（gvd_cp_state）を使います。</p>
       <p>
-        <strong>X の計測タグ。</strong>ページの入口（ログインの前）では、X の広告の効果を測り、配信を改善するため、X のウェブサイトタグ（static.ads-twitter.com）を読み込むことがあります。送信先は X Corp.、送信される情報は、ページのアドレスと閲覧のイベント、IP アドレス、ブラウザと端末の情報、X の Cookie や識別子です（取り扱いは 4.4 と同じです）。Global Privacy Control が有効なとき、またはブラウザのタイムゾーンが欧州のときは読み込みません。ログインした後のページには入っていません。
+        <strong>X の計測タグ。</strong>ページの入口（ログインの前）では、X の広告の効果を測り、配信を改善するため、X のウェブサイトタグ（static.ads-twitter.com）を読み込むことがあります。送信先は X Corp.、送信される情報は、ページのアドレスと閲覧のイベント、IP アドレス、ブラウザと端末の情報、X の Cookie や識別子です。X は、これを利用者の X のアカウントや、見た X の広告と結び付けることがあります。当方が X から受け取るのは集計とレポートだけで、そこから利用者を特定することはできません。X はこの情報を同社の<a href="https://x.com/ja/privacy" rel="noopener noreferrer">プライバシーポリシー</a>に従って取り扱います。広告へのデータの利用は、X のアカウントの「プライバシーと安全」の設定で制限できます。Global Privacy Control が有効なとき、またはブラウザのタイムゾーンが欧州のときは読み込みません。ログインした後のページには入っていません。
       </p>
       <p>記録の削除を希望する方は、12章の連絡先へご連絡ください。参加の条件は、各キャンペーンの応募規約に記します。</p>
 
@@ -689,11 +660,14 @@
       <p>
         紹介ページ（日本語版、ogiharadevelopment.github.io/GhostVideoDial/ja/）でも、抽選ページの入口と同じ X の計測タグを使います。送信先、送信される情報、利用目的、読み込まない場合は、4.5 と同じです。このページは本拡張の一部ではなくウェブサイトです。
       </p>
+      <p class="note">
+        電気通信事業法の外部送信規律に基づく公表事項：送信先は X Corp.、送信される情報と利用目的は 4.5 に記したとおりです。送信はプレゼントキャンペーンのページの入口（4.5）と、紹介ページの日本語版（4.6）でだけ行い、本拡張そのものと、お礼のページ（4.4）は行いません。
+      </p>
 
       <h2>5. 権限の用途</h2>
       <ul>
         <li><strong>storage</strong> — 設定とライセンス情報の保存（3章）</li>
-        <li><strong>alarms</strong> — 保存した Pro ライセンスの確認（約1日1回。ブラウザの中で行い、通信しません）</li>
+        <li><strong>alarms</strong> — 版 2.5.0 まで：保存した Pro ライセンスの確認（約1日1回。ブラウザの中で行い、通信しません）</li>
         <li><strong>scripting</strong> — Netflix、プライムビデオ、許可したサイトでゴーストエリアを動かす</li>
         <li><strong>activeTab</strong> — 今のタブのサイトをポップアップに表示し、そこで本拡張を許可できるようにする</li>
         <li><strong>www.youtube.com</strong> — YouTube でゴーストエリアを動かす</li>
@@ -721,7 +695,7 @@
 
       <h2>9. 保存期間と削除</h2>
       <p>
-        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが、ライセンスサーバーからこのブラウザのライセンス名が削除されます。ライセンスサーバーは、キーが使い続けられるよう、ライセンスの販売とサポートを続ける間、ライセンスの記録（4.1）を保存します。削除を希望する場合はお問い合わせください（削除すると、そのキーは新しいブラウザで有効にできなくなります）。注文の記録は、Stripe と Link が各社の方針に従って保存します。X のタグが受け取った情報は、X が同社の方針に従って保存します（4.4）。お礼のページの印は、そのサイトのデータを消去するまでブラウザに残ります。キャンペーンの記録（4.5）は、今後のキャンペーンで同じ方に重ねて当たりを出さないために保存します。削除のご希望を受けたとき、または X のアカウントが削除・非公開・凍結されたことが分かったときは、削除します。
+        Chrome のストレージのデータは、本拡張をアンインストールするか、Chrome でその拡張のデータを消去するまで残ります。アンインストールすると、そのブラウザプロファイルから削除されます。セッションストレージはブラウザを閉じると消えます。ポップアップでライセンスを解除すると、本拡張からライセンスキーが、ライセンスサーバーからこのブラウザのライセンス名が削除されます。ライセンスサーバーは、キーが使い続けられるよう、ライセンスの販売とサポートを続ける間、ライセンスの記録（4.1）を保存します。削除を希望する場合はお問い合わせください（削除すると、そのキーは新しいブラウザで有効にできなくなります）。注文の記録は、Stripe と Link が各社の方針に従って保存します。X のタグが受け取った情報は、X が同社の方針に従って保存します（4.4〜4.6）。お礼のページが2026年12月27日までに残した印は、そのサイトのデータを消去するまでブラウザに残ります。キャンペーンの記録（4.5）は、今後のキャンペーンで同じ方に重ねて当たりを出さないために保存します。削除のご希望を受けたとき、または X のアカウントが削除・非公開・凍結されたことが分かったときは、削除します。
       </p>
 
       <h2>10. 日本国外の利用者</h2>
