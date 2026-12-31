@@ -52,6 +52,8 @@
       li { margin-bottom: 0.6rem; }
       .demo { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; margin: 1.2rem 0 0.4rem; }
       .panel { background: var(--panel); border-radius: 10px; padding: 0.9rem 1.1rem; margin-top: 1.5rem; }
+      .reload { border: 2px solid var(--accent); }
+      .reload p { margin: 0.2rem 0; }
       .campaign { border: 1px solid var(--accent); border-radius: 10px; padding: 0.9rem 1.1rem; margin-bottom: 1.75rem; }
       .campaign p { margin: 0.2rem 0; }
       .note { font-size: 0.85rem; color: var(--muted); }
@@ -75,6 +77,12 @@
           <p class="sub">動画の端でホイールを回すだけで、シーク・速度・音量を操作できます。</p>
         </div>
       </header>
+
+      <div class="panel reload">
+        <p><strong>最初に：開いている動画のページを再読み込みしてください（F5 キー）</strong></p>
+        <p>YouTube などをすでに開いていた場合、再読み込みするまでゴーストは正しく動きません。</p>
+        <p class="note">拡張機能の更新や入れ直しのあと、ゴーストが2つ出る・点滅する・ホイールが効かないときも、ページの再読み込みで直ります。</p>
+      </div>
 
       <img class="demo" src="img/ja-dial.gif" alt="動画の端でホイールを回して操作している様子" />
 
@@ -105,6 +113,12 @@
           <p class="sub">Seek, change the speed and set the volume just by turning the wheel at the edge of the video.</p>
         </div>
       </header>
+
+      <div class="panel reload">
+        <p><strong>First: reload the video pages you already have open (F5)</strong></p>
+        <p>If YouTube or another site was already open, the ghost does not work properly there until you reload the page.</p>
+        <p class="note">After an update or a reinstall, reloading the page also helps when the ghost shows twice, flickers or does not answer the wheel.</p>
+      </div>
 
       <img class="demo" src="img/en-dial.gif" alt="Turning the wheel at the edge of a video" />
 
